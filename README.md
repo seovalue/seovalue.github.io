@@ -33,9 +33,7 @@ npm run dev
 slug: my-post
 title: "글 제목"
 description: "한 줄 설명"
-tags: ["kotlin"]
 createdAt: "2027-01-01"
-featured: false
 ---
 
 본문을 적습니다.
@@ -43,9 +41,8 @@ featured: false
 
 ## 설정
 
-- `src/site.mjs`: 블로그 이름, 도메인(`url`), 연락처, 주제 이름, 프로젝트
-- `src/pages/about.astro`: 소개
+- `src/site.mjs`: 블로그 이름, 한 줄 소개, 도메인(`url`), 링크, 프로젝트
 
 ## 출처
 
-글 관리와 검색 기능은 [junghyeonsu/junghyeonsu.dev](https://github.com/junghyeonsu/junghyeonsu.dev)(MIT)의 코드를 바탕으로 고쳤습니다. 원본의 저작권 고지는 `LICENSE`에 있습니다.
+글 관리 기능은 [junghyeonsu/junghyeonsu.dev](https://github.com/junghyeonsu/junghyeonsu.dev)(MIT)의 코드를 바탕으로 고쳤습니다. 원본의 저작권 고지는 `LICENSE`에 있습니다.

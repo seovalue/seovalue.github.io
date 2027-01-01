@@ -4,7 +4,10 @@ export const site = {
   author: "민정",
   description: "이런저런 이야기",
   url: "https://seovalue.github.io",
-  links: [["GitHub", "https://github.com/seovalue"]],
+  links: [
+    ["GitHub", "https://github.com/seovalue"],
+    ["LinkedIn", "https://www.linkedin.com/in/seominjeong"],
+  ],
 };
 
 // 주소에 쓰는 이름: 화면에 보이는 이름

@@ -7,8 +7,8 @@ const { title, description = site.description, article = false } = Astro.props;
 const full = title ? `${title} | ${site.title}` : site.title;
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
-const menu = [["글", "/"], ["추천 글", "/featured"], ...(projects.length ? [["프로젝트", "/projects"]] : []), ["소개", "/about"]];
-const current = menu.slice(1).find(([, href]) => path === href)?.[1] ?? (path === "/404" ? "" : "/");
+const current = path === "/projects" ? path : "/";
+const menu = projects.length ? [["글", "/"], ["프로젝트", "/projects"]] : [];
 ---
 <!doctype html>
 <html lang="ko" id="top">
@@ -40,25 +40,16 @@ const current = menu.slice(1).find(([, href]) => path === href)?.[1] ?? (path ==
     <div class="wrap">
       <header class="side">
         <a href="/">{site.title}</a>
-        <nav aria-label="주요 메뉴">
+        {menu.length > 0 && <nav aria-label="주요 메뉴">
           {menu.map(([name, href]) => <a href={href} aria-current={current === href ? "page" : undefined}>{name}</a>)}
-        </nav>
+        </nav>}
         <div>
-          <button type="button" data-open-search aria-haspopup="dialog" title="글 검색 (/)" hidden>검색</button>
-          <button type="button" data-color-mode aria-label="다크 모드" hidden>화면 밝기</button>
+          <button type="button" data-color-mode hidden><span class="to-dark">다크 모드</span><span class="to-light">라이트 모드</span></button>
         </div>
       </header>
       <main id="content"><slot /></main>
       <footer class="sub"><span>© {new Date().getFullYear()} {site.author}</span><a href="/rss.xml">RSS</a><a href="#top">맨 위로</a></footer>
     </div>
-    <dialog id="post-search" aria-label="글 검색">
-      <form method="dialog">
-        <input type="search" aria-label="검색어" placeholder="제목, 주제, 연도로 검색" autocomplete="off" />
-        <button>닫기</button>
-      </form>
-      <p role="status"></p>
-      <div class="search-matches"></div>
-    </dialog>
     <script>import "@/scripts/header";</script>
   </body>
 </html>
