@@ -2,7 +2,7 @@
 export const site = {
   title: "민정의 기록",
   author: "민정",
-  description: "백엔드 엔지니어 민정이 서버를 만들며 배운 것을 적습니다.",
+  description: "이런저런 이야기",
   url: "https://seovalue.github.io",
   links: [["GitHub", "https://github.com/seovalue"]],
 };
