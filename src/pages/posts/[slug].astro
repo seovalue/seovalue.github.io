@@ -1,0 +1,32 @@
+---
+import { render } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import { dots, getPosts, postUrl, topic } from "@/lib/posts";
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({ params: { slug: post.data.slug }, props: { post, newer: posts[i - 1], older: posts[i + 1] } }));
+}
+const { post, newer, older } = Astro.props;
+const { Content, headings } = await render(post);
+const { title, description, createdAt, updatedAt, tags } = post.data;
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+<Layout title={title} description={description} article>
+  <article>
+    <h1>{title}</h1>
+    <p class="sub">
+      <time datetime={createdAt}>{dots(createdAt)}</time>{updatedAt && ` (${dots(updatedAt)} 수정)`} ·{" "}
+      {tags.map((tag, i) => <>{i > 0 && ", "}<a href={`/tags/${tag}`}>{topic(tag)}</a></>)}
+    </p>
+    {toc.length > 2 && (
+      <details class="toc"><summary>목차</summary><nav aria-label="목차">
+        {toc.map((h) => <a href={`#${h.slug}`} data-level={h.depth}>{h.text}</a>)}
+      </nav></details>
+    )}
+    <Content />
+    <nav class="next" aria-label="다른 글">
+      {newer && <a href={postUrl(newer)}><span>다음 글</span>{newer.data.title}</a>}
+      {older && <a href={postUrl(older)}><span>이전 글</span>{older.data.title}</a>}
+    </nav>
+  </article>
+</Layout>

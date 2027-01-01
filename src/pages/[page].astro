@@ -1,0 +1,9 @@
+---
+import Archive from "@/components/Archive.astro";
+import { getPosts, PAGE_SIZE } from "@/lib/posts";
+export async function getStaticPaths() {
+  const count = Math.ceil((await getPosts()).length / PAGE_SIZE);
+  return Array.from({ length: Math.max(0, count - 1) }, (_, i) => ({ params: { page: String(i + 2) } }));
+}
+---
+<Archive page={Number(Astro.params.page)} />

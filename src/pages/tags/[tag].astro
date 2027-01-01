@@ -1,0 +1,8 @@
+---
+import Archive from "@/components/Archive.astro";
+import { getPosts, topics } from "@/lib/posts";
+export async function getStaticPaths() {
+  return topics(await getPosts()).map(({ tag }) => ({ params: { tag } }));
+}
+---
+<Archive tag={Astro.params.tag} />

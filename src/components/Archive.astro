@@ -1,0 +1,30 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { getPosts, PAGE_SIZE, topic, topics } from "@/lib/posts";
+import { site } from "@/site.mjs";
+import PostList from "./PostList.astro";
+
+interface Props { page?: number; tag?: string; featured?: boolean }
+const { page = 1, tag, featured = false } = Astro.props;
+const all = await getPosts();
+const posts = all.filter(({ data }) => (tag ? data.tags.includes(tag) : !featured || data.featured));
+const paged = !tag && !featured;
+const shown = paged ? posts.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE) : posts;
+const count = paged ? Math.ceil(posts.length / PAGE_SIZE) : 1;
+const title = tag ? topic(tag) : featured ? "추천 글" : page > 1 ? `글 ${page}페이지` : undefined;
+---
+<Layout title={title}>
+  <h1 class="sub" style="font-weight:400;font-size:15px">{title ?? site.description}</h1>
+  <nav class="tags" aria-label="주제별 보기">
+    <a href="/" aria-current={paged ? "page" : undefined}>전체</a>
+    {topics(all).map((t) => <a href={`/tags/${t.tag}`} aria-current={t.tag === tag ? "page" : undefined}>{topic(t.tag)}</a>)}
+  </nav>
+  <PostList posts={shown} />
+  {count > 1 && (
+    <nav class="pages" aria-label="글 목록 페이지">
+      {Array.from({ length: count }, (_, i) => i + 1).map((n) => (
+        <a href={n === 1 ? "/" : `/${n}`} aria-label={`${n}페이지`} aria-current={n === page ? "page" : undefined}>{n}</a>
+      ))}
+    </nav>
+  )}
+</Layout>

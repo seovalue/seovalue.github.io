@@ -1,0 +1,13 @@
+---
+import { byYear, dots, type Post, postUrl } from "@/lib/posts";
+interface Props { posts: Post[] }
+---
+{byYear(Astro.props.posts).map(([year, posts]) => (<>
+  <h2 class="year">{year}</h2>
+  {posts.map((post) => (
+    <a class="row" href={postUrl(post)}>
+      <time datetime={post.data.createdAt}>{dots(post.data.createdAt).slice(5)}</time>
+      <span>{post.data.title}</span>
+    </a>
+  ))}
+</>))}
