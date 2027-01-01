@@ -25,9 +25,9 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
       </nav></details>
     )}
     <Content />
-    <nav class="next" aria-label="다른 글">
+    {(newer || older) && <nav class="next" aria-label="다른 글">
       {newer && <a href={postUrl(newer)}><span>다음 글</span>{newer.data.title}</a>}
       {older && <a href={postUrl(older)}><span>이전 글</span>{older.data.title}</a>}
-    </nav>
+    </nav>}
   </article>
 </Layout>
