@@ -29,7 +29,7 @@ main { min-height: 70vh; }
 .pages a { width: 40px; height: 40px; display: grid; place-items: center; }
 article h1 { font-size: 22px; margin-bottom: 4px; }
 article :is(h2, h3) { margin: 30px 0 8px; scroll-margin-top: 20px; }
-article img { max-width: 100%; height: auto; border-radius: 6px; }
+article img { display: block; width: min(100%, 260px); height: auto; margin: 20px 0; border-radius: 6px; }
 article :is(p, li, .sub) a { text-decoration: underline; text-underline-offset: 3px; }
 article :not(pre) > code { background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: .9em; }
 article blockquote { margin: 18px 0; padding-left: 16px; border-left: 2px solid var(--line); color: var(--sub); }
