@@ -15,7 +15,8 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
   <article>
     <h1>{title}</h1>
     <p class="sub">
-      <time datetime={createdAt}>{dots(createdAt)}</time>{updatedAt && ` (${dots(updatedAt)} 수정)`} ·{" "}
+      <time datetime={createdAt}>{dots(createdAt)}</time>{updatedAt && ` (${dots(updatedAt)} 수정)`}
+      {tags.length > 0 && " · "}
       {tags.map((tag, i) => <>{i > 0 && ", "}<a href={`/tags/${tag}`}>{topic(tag)}</a></>)}
     </p>
     {toc.length > 2 && (

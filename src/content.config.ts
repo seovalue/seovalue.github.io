@@ -12,7 +12,7 @@ const blog = defineCollection({
     slug: z.string(),
     title: z.string(),
     description: z.string(),
-    tags: z.array(z.string()),
+    tags: z.array(z.string()).default([]),
     createdAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
     updatedAt: z.string().optional(),
     featured: z.boolean().default(false),

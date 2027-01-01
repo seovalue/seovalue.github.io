@@ -15,10 +15,10 @@ const title = tag ? topic(tag) : featured ? "추천 글" : page > 1 ? `글 ${pag
 ---
 <Layout title={title}>
   <h1 class="sub" style="font-weight:400;font-size:15px">{title ?? site.description}</h1>
-  <nav class="tags" aria-label="주제별 보기">
+  {topics(all).length > 0 && <nav class="tags" aria-label="주제별 보기">
     <a href="/" aria-current={paged ? "page" : undefined}>전체</a>
     {topics(all).map((t) => <a href={`/tags/${t.tag}`} aria-current={t.tag === tag ? "page" : undefined}>{topic(t.tag)}</a>)}
-  </nav>
+  </nav>}
   <PostList posts={shown} />
   {count > 1 && (
     <nav class="pages" aria-label="글 목록 페이지">
