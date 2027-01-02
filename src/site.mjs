@@ -1,7 +1,7 @@
 // 블로그 이름, 소개, 주소, 연락처는 이 파일에서 바꿉니다.
 export const site = {
-  title: "민정의 기록",
-  author: "민정",
+  title: "서민정",
+  author: "서민정",
   description: "이런저런 이야기",
   url: "https://seovalue.github.io",
   links: [
